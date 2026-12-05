@@ -30,7 +30,9 @@ export default function Certificates() {
     const displayCert = Certificate.length > 0 && Certificate.length < 3 ? [...Certificate, Certificate[0]] : Certificate;
 
     return (
-        <section id="Certificates" className="w-full sm:py-20 py-14 bg-[#F7F9FB] text-black overflow-hidden">
+        <section id="Certificates" className="w-full sm:py-20 py-14  text-black overflow-hidden"
+        style={{background:"linear-gradient(160deg, #fff1e8, #f7f9ff 50%, #dfe9fb)"}}
+        >
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
                 {/* Section Header */}

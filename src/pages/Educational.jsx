@@ -31,7 +31,7 @@ export default function Education() {
     const direction = useScrollDirection()
 
     return (
-        <section className="py-20 bg-slate-50 overflow-hidden">
+        <section className="py-20 bg-white overflow-hidden">
 
             {/* Heading */}
             <motion.h2

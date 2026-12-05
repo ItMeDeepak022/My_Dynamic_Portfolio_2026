@@ -31,7 +31,7 @@ export default function About() {
     return (
 
         <>
-            <section id='About' className="w-full py-9 sm:py-12 bg-white text-black overflow-hidden">
+            <section id='About' className="w-full py-9 sm:py-12  text-black overflow-hidden" style={{background:"linear-gradient(160deg, #fff1e8, #f7f9ff 50%, #dfe9fb)"}}>
                 <motion.h2
                     variants={fadeVariants(direction, 40)}
                     initial="hidden"
@@ -62,7 +62,7 @@ export default function About() {
                                             <img
                                                 src={obj.profileImg}
                                                 alt="Profile"
-                                                className="w-full object-contain object-top absolute md:top-[-15px] top-[-12px]  left-[0px]"
+                                                className="w-full md:h-90 h-67 bg-[#ffff] object-contain object-top absolute md:top-[-23px] top-[-16px]"
                                             />
                                         </motion.div>
                                     )

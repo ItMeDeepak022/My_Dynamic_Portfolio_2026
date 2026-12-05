@@ -39,7 +39,8 @@ export default function Header() {
     return (
         <>
             {/* Fixed Header Bar */}
-            <div className="fixed top-0 left-0 right-0 z-40 w-full  transition-all duration-300">
+            <div className="fixed top-0 left-0 right-0 z-40 w-full  transition-all duration-300 bg-none"
+            >
                 <motion.header
                     initial={{ y: -80, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}

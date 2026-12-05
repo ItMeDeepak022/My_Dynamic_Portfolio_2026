@@ -44,7 +44,8 @@ export default function ShowData() {
 
     return (
         <>
-            <div className="w-full relative mt-2 py-8 sm:py-12 md:py-16 mx-auto bg-gray-100 px-4 sm:px-8 md:px-12 overflow-hidden">
+            <div className="w-full relative mt-2 py-8 sm:py-12 md:py-16 mx-auto  px-4 sm:px-8 md:px-12 overflow-hidden bg-white" 
+            >
                 <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row gap-8 md:gap-10 justify-between items-center">
 
                     {/* Left Part */}
@@ -140,7 +141,7 @@ export default function ShowData() {
                                             <img
                                                 src={obj.profileImg}
                                                 alt="Profile"
-                                                className="w-full object-contain object-top absolute md:top-[-15px] top-[-12px]  left-[0px]"
+                                                className="w-full md:h-90 h-67 bg-[#fff] object-contain object-top absolute md:top-[-23px] top-[-16px] "
                                             />
                                         </motion.div>
                                     )
@@ -155,7 +156,7 @@ export default function ShowData() {
                                     <img
                                         src={'/fallbackImg.webp'}
                                         alt="Profile"
-                                        className="w-full object-contain object-top absolute top-[0px]]"
+                                        className="w-full object-contain object-top absolute top-[0px]"
                                     />
                                 </motion.div>
                         }

@@ -30,7 +30,9 @@ export default function Internship() {
     const displayIntern = intern.length > 0 && intern.length < 3 ? [...intern, intern[0]] : intern;
 
     return (
-        <section id="Internship" className="w-full sm:py-20 py-14 bg-gradient-to-b from-gray-50 via-slate-100/60 to-gray-50 text-black overflow-hidden">
+        <section id="Internship" className="w-full sm:py-20 py-14  text-black overflow-hidden"
+            style={{ background: "linear-gradient(160deg, #fff1e8, #f7f9ff 50%, #dfe9fb)" }}
+        >
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
                 {/* Section Header */}
@@ -80,7 +82,7 @@ export default function Internship() {
                         spaceBetween={20}
                         loop={true}
                         autoplay={{
-                            delay:1000,
+                            delay: 1000,
                             disableOnInteraction: false,
                             pauseOnMouseEnter: true,
                         }}

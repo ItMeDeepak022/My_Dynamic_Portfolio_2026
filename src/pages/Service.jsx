@@ -10,16 +10,16 @@ export default function Service() {
     const services = [
         {
             title: "Frontend Development",
-             
+
             lightBg: "bg-blue-50 text-blue-600 border-blue-200/60",
             accentGlow: "hover:border-blue-300 hover:shadow-[0_12px_28px_rgba(59,130,246,0.12)]",
             topLine: "bg-gradient-to-r from-blue-500 to-indigo-500",
             description: "I build responsive and modern user interfaces using React.js, Tailwind CSS, and JavaScript, focusing on clean design, smooth user experience, and optimized performance across all devices.",
-            tags: ["React.js", "Tailwind CSS", "JavaScript", "Responsive UI", "Next.js","React Native"] 
+            tags: ["React.js", "Tailwind CSS", "JavaScript", "Responsive UI", "Next.js", "React Native"]
         },
         {
             title: "Backend Development",
-            
+
             lightBg: "bg-emerald-50 text-emerald-600 border-emerald-200/60",
             accentGlow: "hover:border-emerald-300 hover:shadow-[0_12px_28px_rgba(16,185,129,0.12)]",
             topLine: "bg-gradient-to-r from-emerald-500 to-teal-500",
@@ -28,7 +28,7 @@ export default function Service() {
         },
         {
             title: "API Integration",
-             
+
             lightBg: "bg-cyan-50 text-cyan-600 border-cyan-200/60",
             accentGlow: "hover:border-cyan-300 hover:shadow-[0_12px_28px_rgba(6,182,212,0.12)]",
             topLine: "bg-gradient-to-r from-cyan-500 to-blue-500",
@@ -37,22 +37,24 @@ export default function Service() {
         },
         {
             title: "MERN Stack Development",
-             
+
             lightBg: "bg-purple-50 text-purple-600 border-purple-200/60",
             accentGlow: "hover:border-purple-300 hover:shadow-[0_12px_28px_rgba(168,85,247,0.12)]",
             topLine: "bg-gradient-to-r from-purple-500 to-pink-500",
             description: "I build full-stack web applications using MongoDB, Express, React, and Node.js, creating scalable solutions with seamless frontend-backend integration and efficient data handling.",
-            tags: ["MongoDB", "Express", "React", "Node.js","Next.js"]
+            tags: ["MongoDB", "Express", "React", "Node.js", "Next.js"]
         }
     ]
 
     return (
-        <section id='Service' className="w-full sm:py-20 py-14 bg-gradient-to-b from-white via-slate-50/50 to-white text-black overflow-hidden">
+        <section id='Service' className="w-full sm:py-20 py-14  text-black overflow-hidden"
+            style={{ background: "linear-gradient(160deg, #fff1e8, #f7f9ff 50%, #dfe9fb)" }}
+        >
             <div className="max-w-[1320px]  mx-auto px-4 sm:px-6">
 
                 {/* Section Header */}
                 <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-                     
+
 
                     <motion.h2
                         variants={fadeVariants(direction, 40)}
@@ -84,7 +86,7 @@ export default function Service() {
                     className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-5"
                 >
                     {services.map((item, index) => {
-                         
+
                         return (
                             <motion.div
                                 key={index}
@@ -97,8 +99,8 @@ export default function Service() {
                                 <div className={`absolute top-0 left-0 right-0 h-1.5 rounded-t-2xl   opacity-80 group-hover:opacity-100 transition-opacity`} />
 
                                 <div>
-                                    
-                                     
+
+
 
                                     {/* Title */}
                                     <h3 className="text-[20px] text-center text-[#F36541] font-semibold mb-3 transition-colors">
