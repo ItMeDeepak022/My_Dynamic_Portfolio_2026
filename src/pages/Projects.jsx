@@ -42,7 +42,7 @@ export default function Projects() {
                     initial="hidden"
                     whileInView="show"
                     viewport={scrollViewport(0.6)}
-                    className="text-4xl text-center mb-12"
+                    className="text-4xl text-center text-[#F36541] mb-12"
                 >
                     My Latest Projects
                 </motion.h2>
@@ -84,15 +84,15 @@ export default function Projects() {
                                             <img src={projectImg} alt="Project 1" className="w-full h-65 object-fill" />
 
                                             <div className="sm:p-6 p-3 bg-slate-100   border-t-1 border-t-gray-300">
-                                                <h3 className="text-[20px] text-[#1447E6] mb-3"> {projectTitle} </h3>
-                                                <p className="text-gray-500 text-[14px] mb-4">
+                                                <h3 className="text-[20px] text-[#F36541] mb-3"> {projectTitle} </h3>
+                                                <p className="text-[#3D63A4] text-[14px] mb-4">
                                                     {aboutProject}
                                                 </p>
 
                                                 <motion.a
                                                     
                                                     href={projectLink}
-                                                    className="lg:max-w-[45%] md:max-w-[60%] max-w-[60%] mx-auto flex items-center justify-center gap-3 rounded-[25px] bg-blue-600 hover:bg-blue-700 text-white py-2 px-6  transition-colors"
+                                                    className="lg:max-w-[45%] md:max-w-[60%] max-w-[60%] mx-auto flex items-center justify-center gap-3 rounded-[25px] bg-[#F36541] md:bg-[#3D63A4] hover:bg-[#3D63A4] md:hover:bg-[#F36541] text-white py-2 px-6  transition-colors"
                                                 >
                                                     <div className="text-[20px">Live View</div> <ExternalLink />
                                                 </motion.a>

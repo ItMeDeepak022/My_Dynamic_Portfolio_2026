@@ -3,19 +3,25 @@ import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import useScrollDirection from '../hooks/useScrollDirection'
 import { fadeVariants, staggerContainer, popVariants, scrollViewport } from '../hooks/scrollVariants'
+import toast from 'react-hot-toast'
 
 export default function About() {
     let [profileData, setprofileData] = useState([])
     const direction = useScrollDirection()
 
     let getmyProfile = () => {
+        try {
 
-        apiClient.get('/profile-data')
-            .then((res) => res.data)
-            .then((finalRes) => {
-                // console.log(finalRes);
-                setprofileData(finalRes.data)
-            })
+            apiClient.get('/profile-data')
+                .then((res) => res.data)
+                .then((finalRes) => {
+                    setprofileData(finalRes.data)
+                })
+
+        }
+        catch (err) {
+            toast.error(err.message)
+        }
     }
 
     useEffect(() => {
@@ -31,7 +37,7 @@ export default function About() {
                     initial="hidden"
                     whileInView="show"
                     viewport={scrollViewport(0.6)}
-                    className="text-center text-4xl sm:m-10 mt-9 mb-9 text-black"
+                    className="text-center text-4xl sm:m-10 mt-9 mb-9 text-[#F36541]"
                 >
                     About Me
                 </motion.h2>
@@ -40,27 +46,40 @@ export default function About() {
                     {/* Left Side - Profile Image */}
                     <motion.div
                         initial={{ opacity: 0, x: -100 }}
-                        whileInView={{ opacity: 1, x:0 }}
+                        whileInView={{ opacity: 1, x: 0 }}
                         viewport={scrollViewport(0.3)}
                         transition={{ duration: 0.7, ease: "easeOut" }}
                         className="w-full md:w-auto flex justify-center shrink-0"
                     >
                         {
-                            profileData.map((obj, index) => {
-                                return (
-                                    <motion.div
-                                        key={index}
-                                        className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-4 border-blue-500 hover:border-purple-500 transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
-                                    >
-                                        <img
-                                            src={obj.profileImg}
-                                            alt="Profile"
-                                            className="w-full object-contain object-top absolute md:top-[-15px] top-[-12px]  left-[0px]"
-                                        />
-                                    </motion.div>
-                                )
-                            })
+                            (profileData.length > 0) ?
+                                profileData.map((obj, index) => {
+                                    return (
+                                        <motion.div
+                                            key={index}
+                                            className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-2 border-[#3D63A4]  hover:border-[#F36541] transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
+                                        >
+                                            <img
+                                                src={obj.profileImg}
+                                                alt="Profile"
+                                                className="w-full object-contain object-top absolute md:top-[-15px] top-[-12px]  left-[0px]"
+                                            />
+                                        </motion.div>
+                                    )
+                                })
+                                :
+
+                                <motion.div
+                                    className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-2 border-[#3D63A4]  hover:border-[#F36541] transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
+                                >
+                                    <img
+                                        src={'/fallbackImg.webp'}
+                                        alt="Profile"
+                                        className="w-full object-contain object-top absolute top-[0px]]"
+                                    />
+                                </motion.div>
                         }
+
                     </motion.div>
 
                     {/* Right Side - About Content */}
@@ -72,23 +91,23 @@ export default function About() {
                         className="w-full md:flex-1 p-2 text-base md:text-lg text-justify"
                     >
 
-                        <p className="text-gray-800 sm:leading-relaxed mb-3 ">
-                            Hi, I'm <span className="text-purple-500 font-semibold">Deepak Kushwaha</span>,
-                            a passionate <span className="text-purple-500">Frontend Developer</span>,
-                            <span className="text-purple-500"> MERN Stack Developer</span>, and
-                            <span className="text-purple-500"> Web Developer</span>.
+                        <p className="text-[#3D63A4] sm:leading-relaxed mb-3 ">
+                            Hi, I'm <span className="text-[#F36541] font-semibold">Deepak Kushwaha</span>,
+                            a passionate <span className="text-[#F36541]">Frontend Developer</span>,
+                            <span className="text-[#F36541]"> MERN Stack Developer</span>, and
+                            <span className="text-[#F36541]"> Web Developer</span>.
                             I specialize in building responsive, modern, and user-friendly web applications
                             using technologies like React.js, JavaScript, Tailwind CSS, Node.js, Express, and MongoDB.
                         </p>
 
-                        <p className="text-gray-700 mb-4">
-                            I have strong experience in <span className="text-purple-500 font-medium">API Integration </span>
-                            and working with <span className="text-purple-500 font-medium">REST APIs</span>, connecting frontend
+                        <p className="text-[#3D63A4] mb-4">
+                            I have strong experience in <span className="text-[#F36541] font-medium">API Integration </span>
+                            and working with <span className="text-[#F36541] font-medium">REST APIs</span>, connecting frontend
                             with backend to create dynamic and real-time applications. I focus on clean UI,
                             smooth user experience, and performance optimization.
                         </p>
 
-                        <p className="text-gray-700 mb-6">
+                        <p className="text-[#3D63A4] mb-6">
                             I am continuously improving my skills in full-stack development, problem-solving,
                             and modern web technologies. I enjoy building real-world projects and turning ideas
                             into scalable applications.
@@ -106,11 +125,15 @@ export default function About() {
                                 ["Frontend Developer", "bg-blue-600 text-white"],
                                 ["MERN Stack", "bg-purple-600 text-white"],
                                 ["React.js", "bg-green-600 text-white"],
+                                ["Next.js", "bg-orange-600 text-white"],
+                                ["React Native", "bg-sky-600 text-white"],
                                 ["API Integration", "bg-pink-600 text-white"],
                                 ["JavaScript", "bg-yellow-400 text-black"],
                                 ["Tailwind CSS", "bg-indigo-600 text-white"],
                                 ["Node.js", "bg-red-500 text-white"],
-                                ["MongoDB", "bg-gray-800 text-white"],
+                                ["MongoDB", "bg-gray-500 text-white"],
+                                ["SEO", "bg-green-500 text-white"],
+
                             ].map(([label, cls]) => (
                                 <motion.span
                                     key={label}

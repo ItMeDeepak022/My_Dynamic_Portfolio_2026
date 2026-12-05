@@ -40,7 +40,7 @@ export default function Certificates() {
                         initial="hidden"
                         whileInView="show"
                         viewport={scrollViewport(0.6)}
-                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 text-blue-600 text-xs sm:text-sm font-medium mb-3 shadow-xs"
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 text-[#3D63A4] text-xs sm:text-sm font-medium mb-3 shadow-xs"
                     >
                         <Award className="w-3.5 h-3.5" />
                         <span>Verified Credentials</span>
@@ -51,7 +51,7 @@ export default function Certificates() {
                         initial="hidden"
                         whileInView="show"
                         viewport={scrollViewport(0.6)}
-                        className="text-3xl sm:text-4xl   text-slate-900 tracking-tight"
+                        className="text-3xl sm:text-4xl text-[#F36541] tracking-tight"
                     >
                         My  Certificates
                     </motion.h2>
@@ -61,7 +61,7 @@ export default function Certificates() {
                         initial="hidden"
                         whileInView="show"
                         viewport={scrollViewport(0.6)}
-                        className="text-gray-600 text-sm sm:text-base mt-3"
+                        className="text-[#3D63A4] text-sm sm:text-base mt-3"
                     >
                         Official certifications and specialized training programs I have successfully accomplished.
                     </motion.p>
@@ -118,8 +118,8 @@ export default function Certificates() {
                                                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                                                 loading="lazy"
                                             />
-                                            <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-xs font-medium text-slate-700 shadow-xs border border-gray-200/60 flex items-center gap-1.5">
-                                                <Award className="w-3.5 h-3.5 text-blue-500" />
+                                            <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-xs font-medium text-[#3D63A4] shadow-xs border border-gray-200/60 flex items-center gap-1.5">
+                                                <Award className="w-3.5 h-3.5 text-[#3D63A4]" />
                                                 <span>Verified Credential</span>
                                             </div>
                                         </div>
@@ -127,20 +127,20 @@ export default function Certificates() {
                                         {/* Card Content - Fixed Structure */}
                                         <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 bg-white">
                                             <div>
-                                                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-blue-600 text-xs font-medium mb-3">
+                                                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-[#3D63A4] text-xs font-medium mb-3">
                                                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                                                     <span>Certified Achievement</span>
                                                 </div>
 
                                                 {/* Title with min-height for perfect alignment */}
                                                 <div className="min-h-[52px] flex items-center mb-2">
-                                                    <h3 className="text-base sm:text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2">
+                                                    <h3 className="text-base sm:text-lg font-semibold text-[#F36541] transition-colors line-clamp-2">
                                                         {certificateTitle}
                                                     </h3>
                                                 </div>
 
                                                 {/* Fixed Height Description */}
-                                                <p className="text-sm text-slate-500 line-clamp-2 h-[40px] leading-relaxed">
+                                                <p className="text-sm text-[#3D63A4] line-clamp-2 h-[40px] leading-relaxed">
                                                     Official verified program certificate demonstrating technical mastery and skill development.
                                                 </p>
                                             </div>
@@ -151,7 +151,7 @@ export default function Certificates() {
                                                     href={targetLink}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors shadow-xs"
+                                                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F36541] md:bg-[#3D63A4] hover:bg-[#3D63A4] md:hover:bg-[#F36541] text-white text-sm font-medium transition-colors shadow-xs"
                                                 >
                                                     <ExternalLink className="w-4 h-4" />
                                                     <span>View Certificate</span>

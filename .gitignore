@@ -29,3 +29,4 @@ node_modules/
 # Environment variables (IMPORTANT 🔐)
 .env
  
+src/config/arcane-world-479108-e7-c3c44cc18875.json

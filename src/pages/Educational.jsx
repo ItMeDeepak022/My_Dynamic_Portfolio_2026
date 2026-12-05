@@ -39,7 +39,7 @@ export default function Education() {
                 initial="hidden"
                 whileInView="show"
                 viewport={scrollViewport(0.6)}
-                className="text-4xl md:text-5xl text-center text-slate-800 mb-16"
+                className="text-4xl md:text-5xl text-center text-[#F36541] mb-16"
             >
                 Education
             </motion.h2>
@@ -85,17 +85,17 @@ export default function Education() {
                             <div className="relative p-7">
 
                                 {/* Icon */}
-                                <div className="w-14 h-14 rounded-2xl bg-slate-200 flex items-center justify-center text-blue-700 mb-6">
+                                <div className="w-14 h-14 rounded-2xl bg-slate-200 flex items-center justify-center text-[#3D63A4] mb-6">
                                     <GraduationCap size={28} />
                                 </div>
 
                                 {/* Degree */}
-                                <h2 className="text-[20px] text-[#1447E6] mb-2">
+                                <h2 className="text-[20px] text-[#F36541] mb-2">
                                     {edu.title}
                                 </h2>
 
                                 {/* School */}
-                                <div className="flex items-center gap-2 text-slate-600 mb-4">
+                                <div className="flex items-center gap-2 text-[#3D63A4] mb-4">
                                     <School size={18} />
                                     <span>{edu.school}</span>
                                 </div>
@@ -103,12 +103,12 @@ export default function Education() {
                                 {/* Bottom */}
                                 <div className="flex justify-between items-center mt-8">
 
-                                    <div className="flex items-center gap-2 text-gray-500">
+                                    <div className="flex items-center gap-2 text-[#3D63A4]">
                                         <CalendarDays size={18} />
                                         {edu.year}
                                     </div>
 
-                                    <div className="px-4 py-2 rounded-full bg-green-100 text-green-700">
+                                    <div className="px-4 py-2 rounded-full bg-green-100 text-[#3D63A4]">
                                         {edu.percentage}
                                     </div>
 

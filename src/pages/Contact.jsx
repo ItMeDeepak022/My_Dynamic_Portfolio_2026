@@ -74,7 +74,7 @@ export default function Contact() {
                     >
 
                         {/* Heading */}
-                        <h1 className="sm:text-4xl text-3xl text-black mb-5 text-center">
+                        <h1 className="sm:text-4xl text-3xl text-[#F36541] mb-5 text-center">
                         Get in Touch
                     </h1>
 
@@ -90,7 +90,7 @@ export default function Contact() {
 
                         {/* Name */}
                         <motion.div variants={fadeVariants(direction, 25, 0.5)}>
-                            <label className="block text-sm font-semibold text-black mb-1">
+                            <label className="block text-sm font-semibold text-[#3D63A4] mb-1">
                                 Name
                             </label>
                             <input
@@ -99,14 +99,14 @@ export default function Contact() {
                                 placeholder="Your Name"
                                 className="w-full px-4 py-2 border border-gray-200 rounded-lg 
                      focus:ring-2 focus:ring-cyan-500 focus:border-transparent 
-                     outline-none bg-white text-black transition-shadow duration-300"
+                     outline-none bg-white text-[#3D63A4] transition-shadow duration-300"
                                 required
                             />
                         </motion.div>
 
                         {/* Email */}
                         <motion.div variants={fadeVariants(direction, 25, 0.5)}>
-                            <label className="block text-sm font-semibold text-black mb-1">
+                            <label className="block text-sm font-semibold text-[#3D63A4] mb-1">
                                 Email
                             </label>
                             <input
@@ -115,14 +115,14 @@ export default function Contact() {
                                 placeholder="your@email.com"
                                 className="w-full px-4 py-2 border border-gray-200 rounded-lg 
                      focus:ring-2 focus:ring-cyan-500 focus:border-transparent 
-                     outline-none bg-white text-black transition-shadow duration-300"
+                     outline-none bg-white text-[#3D63A4] transition-shadow duration-300"
                                 required
                             />
                         </motion.div>
 
                         {/* Mobile */}
                         <motion.div variants={fadeVariants(direction, 25, 0.5)}>
-                            <label className="block text-sm font-semibold text-black mb-1">
+                            <label className="block text-sm font-semibold text-[#3D63A4] mb-1">
                                 Mobile No
                             </label>
                             <input
@@ -131,14 +131,14 @@ export default function Contact() {
                                 placeholder="+91 9876543210"
                                 className="w-full px-4 py-2 border border-gray-200 rounded-lg 
                      focus:ring-2 focus:ring-cyan-500 focus:border-transparent 
-                     outline-none bg-white text-black transition-shadow duration-300"
+                     outline-none bg-white text-[#3D63A4] transition-shadow duration-300"
                                 required
                             />
                         </motion.div>
 
                         {/* Message */}
                         <motion.div variants={fadeVariants(direction, 25, 0.5)}>
-                            <label className="block text-sm font-semibold text-black mb-1">
+                            <label className="block text-sm font-semibold text-[#3D63A4] mb-1">
                                 Message
                             </label>
                             <textarea
@@ -147,7 +147,7 @@ export default function Contact() {
                                 name='message'
                                 className="w-full px-4 py-2 border border-gray-200 rounded-lg 
                      focus:ring-2 focus:ring-cyan-500 focus:border-transparent 
-                     outline-none resize-none bg-white text-black transition-shadow duration-300"
+                     outline-none resize-none bg-white text-[#3D63A4] transition-shadow duration-300"
                                 required
                             />
                         </motion.div>
@@ -155,10 +155,10 @@ export default function Contact() {
                         {/* Button */}
                         <motion.button
                             variants={fadeVariants(direction, 25, 0.5)}
-                            whileHover={{ scale: 1.02, boxShadow: "0 8px 20px rgba(37,99,235,0.4)" }}
+                            whileHover={{ scale: 1.02, boxShadow: "0 8px 20px rgba(243,101,65,0.4)" }}
                             whileTap={{ scale: 0.97 }}
                             type="submit"
-                            className="w-full flex justify-center items-center gap-5  bg-blue-600 hover:bg-blue-700 text-white 
+                            className="w-full flex justify-center items-center gap-5 cursor-pointer bg-[#F36541] md:bg-[#3D63A4] hover:bg-[#3D63A4] md:hover:bg-[#F36541] text-white 
                    py-3 px-4 rounded-lg 
                    transition-colors duration-300 shadow-md "
                         >

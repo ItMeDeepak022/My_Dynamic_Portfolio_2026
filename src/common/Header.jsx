@@ -52,7 +52,7 @@ export default function Header() {
                             <motion.div
                                 // whileHover={{ scale: 1.05 }}
                                 transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                                className="text-xl sm:text-2xl text-blue-500 font-semibold cursor-pointer"
+                                className="text-xl sm:text-2xl text-[#3d63a4] font-semibold cursor-pointer"
                             >
                                 <a href="#top">Portfolio.in</a>
                             </motion.div>
@@ -67,7 +67,7 @@ export default function Header() {
                                 <motion.li variants={navItem}>
                                     <a
                                         href={`#top`}
-                                        className="relative capitalize text-sm xl:text-base text-blue-500 hover:text-blue-800 transition-colors duration-300 group"
+                                        className="relative capitalize text-sm xl:text-base text-[#3d63a4] hover:text-blue-800 transition-colors duration-300 group"
                                     >
                                         Home
                                         <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#FF4500] transition-all duration-300 group-hover:w-full"></span>
@@ -78,7 +78,7 @@ export default function Header() {
                                         <motion.li key={index} variants={navItem}>
                                             <a
                                                 href={`#${obj}`}
-                                                className="relative capitalize text-sm xl:text-base text-blue-500 hover:text-blue-800 transition-colors duration-300 group"
+                                                className="relative capitalize text-sm xl:text-base text-[#3d63a4] hover:text-blue-800 transition-colors duration-300 group"
                                             >
                                                 {obj}
                                                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#FF4500] transition-all duration-300 group-hover:w-full"></span>
@@ -125,7 +125,7 @@ export default function Header() {
 
                 {/* Sidebar Header */}
                 <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
-                    <span className="text-xl font-semibold text-blue-500">Portfolio.in</span>
+                    <span className="text-xl font-semibold text-[#3d63a4]">Portfolio.in</span>
                     <button
                         onClick={() => setshow(true)}
                         className="p-1.5 rounded-full  text-gray-700 transition cursor-pointer"

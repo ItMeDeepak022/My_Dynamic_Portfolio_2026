@@ -59,7 +59,7 @@ export default function Service() {
                         initial="hidden"
                         whileInView="show"
                         viewport={scrollViewport(0.6)}
-                        className="text-3xl sm:text-4xl   text-slate-900 tracking-tight"
+                        className="text-3xl sm:text-4xl text-[#F36541] tracking-tight"
                     >
                         My Services
                     </motion.h2>
@@ -69,7 +69,7 @@ export default function Service() {
                         initial="hidden"
                         whileInView="show"
                         viewport={scrollViewport(0.6)}
-                        className="text-gray-600 text-sm sm:text-base mt-3"
+                        className="text-[#3D63A4] text-sm sm:text-base mt-3"
                     >
                         Delivering clean, responsive, and robust web solutions with modern technologies.
                     </motion.p>
@@ -101,12 +101,12 @@ export default function Service() {
                                      
 
                                     {/* Title */}
-                                    <h3 className="text-[20px] text-center   text-[#2B7FFF] group-hover:text-blue-600 font-semibold mb-3 transition-colors">
+                                    <h3 className="text-[20px] text-center text-[#F36541] font-semibold mb-3 transition-colors">
                                         {item.title}
                                     </h3>
 
                                     {/* Description */}
-                                    <p className="text-gray-600 text-[14px] text-justify leading-relaxed mb-6">
+                                    <p className="text-[#3D63A4] text-[14px] text-justify leading-relaxed mb-6">
                                         {item.description}
                                     </p>
                                 </div>
@@ -116,7 +116,7 @@ export default function Service() {
                                     {item.tags.map((tag, tagIdx) => (
                                         <span
                                             key={tagIdx}
-                                            className="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-slate-600 group-hover:bg-blue-50/70 group-hover:text-blue-700 transition-colors"
+                                            className="px-2.5 py-1 text-xs rounded-md bg-slate-100 text-[#3D63A4] group-hover:bg-blue-50/70 group-hover:text-[#3D63A4] transition-colors"
                                         >
                                             {tag}
                                         </span>

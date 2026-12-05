@@ -56,11 +56,11 @@ export default function ShowData() {
                         className="w-full md:flex-1 text-black md:text-start text-center"
                     >
                         <motion.h1 variants={fadeVariants(direction, 30)} className="text-3xl sm:text-4xl md:text-5xl sm:mb-4 sm:mt-0 mt-3 mb-0">
-                            Hi, I'm <span className="text-blue-500">Deepak Kushwaha</span>
+                            Hi, I'm <span className="text-[#F36541]">Deepak Kushwaha</span>
                         </motion.h1>
 
                         <motion.div variants={fadeVariants(direction, 30)} className="text-2xl sm:text-3xl md:text-3xl sm:p-[15px_0px] sm:p-0 p-2">
-                            <span className="text-purple-500 text-2xl sm:text-3xl md:text-[38px]">
+                            <span className="text-[#3D63A4] text-2xl sm:text-3xl md:text-[38px]">
                                 {text}
                                 <Cursor />
                             </span>
@@ -105,13 +105,13 @@ export default function ShowData() {
                                         <motion.button
                                             whileHover={{ scale: 1.06, }}
                                             whileTap={{ scale: 0.95 }}
-                                            className='cursor-pointer px-4 sm:px-5 py-3 bg-blue-700 rounded-2xl hover:bg-[#AD46FF] hover:text-white transition-colors duration-300'
+                                            className='cursor-pointer px-4 sm:px-5 py-3 bg-[#F36541] md:bg-[#3D63A4] rounded-2xl hover:bg-[#3D63A4] md:hover:bg-[#F36541] hover:text-white transition-colors duration-300'
                                         > <a href="#Contact" >Get Touch</a> </motion.button>
 
                                         <motion.button
                                             whileHover={{ scale: 1.06, }}
                                             whileTap={{ scale: 0.95 }}
-                                            className='cursor-pointer px-4 sm:px-5 py-3 bg-blue-700 rounded-2xl hover:bg-[#AD46FF] hover:text-white transition-colors duration-300'
+                                            className='cursor-pointer px-4 sm:px-5 py-3 bg-[#F36541] md:bg-[#3D63A4] rounded-2xl hover:bg-[#3D63A4] md:hover:bg-[#F36541] hover:text-white transition-colors duration-300'
                                         > <a href={obj.resumeLetter}
                                         >Download CV</a> </motion.button>
                                     </motion.div>
@@ -130,23 +130,36 @@ export default function ShowData() {
                         className="w-full md:w-auto flex justify-center shrink-0"
                     >
                         {
-                            profileData.map((obj, index) => {
-                                return (
-                                    <motion.div
-                                        key={index}
-                                        animate={{ y: [0, -14, 0] }}
-                                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                                        className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-4 border-blue-500 hover:border-purple-500 transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
-                                    >
-                                        <img
-                                            src={obj.profileImg}
-                                            alt="Profile"
-                                            className="w-full object-contain object-top absolute md:top-[-15px] top-[-12px]  left-[0px] "
-                                        />
-                                    </motion.div>
-                                )
-                            })
+                            (profileData.length > 0) ?
+                                profileData.map((obj, index) => {
+                                    return (
+                                        <motion.div
+                                            key={index}
+                                            className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-2 border-[#3D63A4]  hover:border-[#F36541] transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
+                                        >
+                                            <img
+                                                src={obj.profileImg}
+                                                alt="Profile"
+                                                className="w-full object-contain object-top absolute md:top-[-15px] top-[-12px]  left-[0px]"
+                                            />
+                                        </motion.div>
+                                    )
+                                })
+
+                                // falback profile Img
+                                :
+
+                                <motion.div
+                                    className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-2 border-[#3D63A4]  hover:border-[#F36541] transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
+                                >
+                                    <img
+                                        src={'/fallbackImg.webp'}
+                                        alt="Profile"
+                                        className="w-full object-contain object-top absolute top-[0px]]"
+                                    />
+                                </motion.div>
                         }
+
                     </motion.div>
 
                 </div>
