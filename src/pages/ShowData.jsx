@@ -1,13 +1,14 @@
 import apiClient from '../services/apiClient';
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { FaGithub } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa6";
-import { Link } from 'react-router';
 import { Cursor, useTypewriter } from "react-simple-typewriter";
 import { motion } from 'framer-motion'
 import useScrollDirection from '../hooks/useScrollDirection'
 import { staggerContainer, fadeVariants, scrollViewport } from '../hooks/scrollVariants'
+import toast from 'react-hot-toast';
+const fallbackImg = "/fallbackImg.webp";
 
 export default function ShowData() {
     const direction = useScrollDirection()
@@ -21,30 +22,37 @@ export default function ShowData() {
     let [profileData, setprofileData] = useState([])
     let [resumeData, setresumeData] = useState([])
 
-    let getmyProfile = () => {
+    let getmyProfile = useCallback(() => {
         apiClient.get('/profile-data')
             .then((res) => res.data)
             .then((finalRes) => {
-                setprofileData(finalRes.data)
+                return setprofileData(finalRes.data)
+            }).catch((err) => {
+                toast.error(err.message)
             })
-    }
+    }, [])
 
-    let getmyResume = () => {
+    let getmyResume = useCallback(() => {
         apiClient.get('/resume-data')
             .then((res) => res.data)
             .then((finalRes) => {
                 setresumeData(finalRes.data)
+
+            }).catch((err) => {
+                toast.error(err.message)
             })
-    }
+    }, [])
 
     useEffect(() => {
         getmyProfile(),
             getmyResume()
-    }, [])
+    }, [
+        getmyProfile,
+        getmyResume])
 
     return (
         <>
-            <div className="w-full relative mt-2 py-8 sm:py-12 md:py-16 mx-auto  px-4 sm:px-8 md:px-12 overflow-hidden bg-white" 
+            <div className="w-full relative mt-2 py-8 sm:py-12 md:py-16 mx-auto  px-4 sm:px-8 md:px-12 overflow-hidden bg-white"
             >
                 <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row gap-8 md:gap-10 justify-between items-center">
 
@@ -133,6 +141,7 @@ export default function ShowData() {
                         {
                             (profileData.length > 0) ?
                                 profileData.map((obj, index) => {
+
                                     return (
                                         <motion.div
                                             key={index}
@@ -153,12 +162,15 @@ export default function ShowData() {
                                 <motion.div
                                     className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-2 border-[#3D63A4]  hover:border-[#F36541] transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
                                 >
+
                                     <img
-                                        src={'/fallbackImg.webp'}
+                                        src={fallbackImg}
                                         alt="Profile"
                                         className="w-full object-contain object-top absolute top-[0px]"
                                     />
+
                                 </motion.div>
+
                         }
 
                     </motion.div>

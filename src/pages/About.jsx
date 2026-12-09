@@ -1,37 +1,30 @@
 import apiClient from '../services/apiClient'
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import useScrollDirection from '../hooks/useScrollDirection'
 import { fadeVariants, staggerContainer, popVariants, scrollViewport } from '../hooks/scrollVariants'
 import toast from 'react-hot-toast'
 
 export default function About() {
-    let [profileData, setprofileData] = useState([])
+    let [data, setdata] = useState([])
     const direction = useScrollDirection()
-
-    let getmyProfile = () => {
-        try {
-
-            apiClient.get('/profile-data')
-                .then((res) => res.data)
-                .then((finalRes) => {
-                    setprofileData(finalRes.data)
-                })
-
-        }
-        catch (err) {
-            toast.error(err.message)
-        }
-    }
-
-    useEffect(() => {
-        getmyProfile()
+    let profileData = useCallback(() => {
+        apiClient.get('/profile-data')
+            .then((res) => res.data)
+            .then((finalRes) => {
+                return setdata(finalRes.data)
+            }).catch((err) => {
+                toast.error(err.message)
+            })
     }, [])
 
+    useEffect(() => {
+        profileData()
+    }, [profileData])
     return (
 
         <>
-            <section id='About' className="w-full py-9 sm:py-12  text-black overflow-hidden" style={{background:"linear-gradient(160deg, #fff1e8, #f7f9ff 50%, #dfe9fb)"}}>
+            <section id='About' className="w-full py-9 sm:py-12  text-black overflow-hidden" style={{ background: "linear-gradient(160deg, #fff1e8, #f7f9ff 50%, #dfe9fb)" }}>
                 <motion.h2
                     variants={fadeVariants(direction, 40)}
                     initial="hidden"
@@ -52,21 +45,26 @@ export default function About() {
                         className="w-full md:w-auto flex justify-center shrink-0"
                     >
                         {
-                            (profileData.length > 0) ?
-                                profileData.map((obj, index) => {
+                            (data.length > 0) ?
+
+
+                                data.map((obj, index) => {
+                                    let { profileImg } = obj
                                     return (
                                         <motion.div
                                             key={index}
                                             className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-2 border-[#3D63A4]  hover:border-[#F36541] transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
                                         >
                                             <img
-                                                src={obj.profileImg}
+                                                src={profileImg}
                                                 alt="Profile"
                                                 className="w-full md:h-90 h-67 bg-[#ffff] object-contain object-top absolute md:top-[-23px] top-[-16px]"
                                             />
                                         </motion.div>
                                     )
                                 })
+
+
                                 :
 
                                 <motion.div
