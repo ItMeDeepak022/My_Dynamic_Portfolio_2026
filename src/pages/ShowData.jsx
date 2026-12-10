@@ -132,10 +132,10 @@ export default function ShowData() {
 
                     {/* Right Part */}
                     <motion.div
-                        initial={{ opacity: 0, x: -40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y:-50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={scrollViewport(0.3)}
-                        transition={{ duration: 0.7, ease: "easeOut" }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
                         className="w-full md:w-auto flex justify-center shrink-0"
                     >
                         {
@@ -145,12 +145,12 @@ export default function ShowData() {
                                     return (
                                         <motion.div
                                             key={index}
-                                            className="relative w-60 h-60 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full border-2 border-[#3D63A4]  hover:border-[#F36541] transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
+                                            className="relative w-57 h-57 sm:w-68 sm:h-68 md:w-72 md:h-72 lg:w-75 lg:h-75 rounded-full border-2 border-[#3D63A4]  hover:border-[#F36541] transition-colors duration-300 overflow-hidden bg-gray-100 flex items-start justify-center"
                                         >
                                             <img
                                                 src={obj.profileImg}
                                                 alt="Profile"
-                                                className="w-full md:h-90 h-67 bg-[#fff] object-contain object-top absolute md:top-[-23px] top-[-16px] "
+                                                className="md:w-full md:h-full w-[237px] h-[237px] object-contain  bg-none md:object-cover  absolute md:top-[-5px] top-[-12px] "
                                             />
                                         </motion.div>
                                     )
