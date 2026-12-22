@@ -150,7 +150,7 @@ export default function ShowData() {
                                             <img
                                                 src={obj.profileImg}
                                                 alt="Profile"
-                                                className="md:w-full md:h-full w-[237px] h-[237px] object-contain  bg-none md:object-cover  absolute md:top-[-5px] top-[-12px] "
+                                                className="md:w-full md:h-full w-[237px] h-[237px]   bg-none object-cover absolute md:top-[0px] top-[-12px] "
                                             />
                                         </motion.div>
                                     )

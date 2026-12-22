@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useState } from 'react'
 import Header from './common/Header'
 import Footer from './common/Footer'
 import ShowData from './pages/ShowData'
@@ -37,7 +37,7 @@ export default function Home() {
     delaySpeed: 1100,
   })
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     getmyProfile();
   }, [])
 
